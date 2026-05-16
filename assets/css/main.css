@@ -1,0 +1,338 @@
+/* ─── Google Fonts ──────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design token layer ──────────────────────────────────────────────── */
+@import '../../src/tokens/design-tokens.css';
+
+/* ─── Design tokens ────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.75rem;
+  --font-sans:    'Inter', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+
+  /* Healthcare brand — medical teal/cyan */
+  --primary:            193 91% 37%;
+  --primary-foreground: 0 0% 100%;
+  --primary-hover:      193 91% 30%;
+  --primary-active:     193 91% 24%;
+  --primary-subtle:     193 91% 96%;
+
+  /* Semantic tokens */
+  --color-brand:    #0891b2;
+  --color-mint:     #14b8a6;
+  --color-sage:     #16a34a;
+  --color-bg:       #f0fdfa;
+  --color-surface:  #ffffff;
+  --color-muted:    #e8f1f6;
+  --color-border:   #ccfbf1;
+  --color-text:     #134e4a;
+  --color-text-sub: #64748b;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #0f172a;
+  background: #ffffff;
+  line-height: 1.65;
+}
+
+/* ─── Typography utilities ──────────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+
+/* ─── Page transitions ─────────────────────────────────────────────────── */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from { opacity: 0; transform: translateY(8px); }
+.page-leave-to   { opacity: 0; transform: translateY(-8px); }
+
+/* ─── Scroll reveal ────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed  { opacity: 1; transform: translateY(0); }
+.reveal-delay-1   { transition-delay: 0.08s; }
+.reveal-delay-2   { transition-delay: 0.16s; }
+.reveal-delay-3   { transition-delay: 0.24s; }
+.reveal-delay-4   { transition-delay: 0.32s; }
+.reveal-delay-5   { transition-delay: 0.42s; }
+.reveal-delay-6   { transition-delay: 0.52s; }
+
+/* ─── Glassmorphism ─────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.glass-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.glass-brand {
+  background: rgba(8, 145, 178, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(8, 145, 178, 0.15);
+}
+
+/* ─── Gradient text ─────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-mint {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-dark {
+  background: linear-gradient(135deg, #164e63 0%, #0e7490 60%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Section spacing ───────────────────────────────────────────────────── */
+.section-py   { padding-top: 5rem;  padding-bottom: 5rem; }
+.section-py-lg { padding-top: 7rem; padding-bottom: 7rem; }
+@media (min-width: 768px) {
+  .section-py    { padding-top: 7rem;   padding-bottom: 7rem; }
+  .section-py-lg { padding-top: 10rem;  padding-bottom: 10rem; }
+}
+
+/* ─── Card effects ──────────────────────────────────────────────────────── */
+.feature-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px -6px rgb(8 145 178 / 0.14),
+              0 4px 10px -2px rgb(0 0 0 / 0.05);
+}
+.doctor-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px -8px rgb(8 145 178 / 0.16),
+              0 4px 12px -2px rgb(0 0 0 / 0.06);
+}
+.insight-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px -5px rgb(8 145 178 / 0.10),
+              0 3px 8px -2px rgb(0 0 0 / 0.05);
+}
+
+/* ─── Dashboard mockup shadow ───────────────────────────────────────────── */
+.mockup-shadow {
+  box-shadow:
+    0 40px 80px -20px rgb(0 0 0 / 0.18),
+    0 10px 30px -6px rgb(8 145 178 / 0.12);
+}
+
+/* ─── Background patterns ───────────────────────────────────────────────── */
+.bg-grid-brand {
+  background-image:
+    linear-gradient(rgba(8,145,178,0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(8,145,178,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.bg-dot-brand {
+  background-image: radial-gradient(rgba(8,145,178,0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+.animate-float      { animation: float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+.animate-float-slow { animation: float 10s ease-in-out infinite; }
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+@keyframes slideInRight {
+  0%   { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-right { animation: slideInRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.35); }
+}
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 28s linear infinite; }
+
+@keyframes ping-slow {
+  0%       { transform: scale(1);   opacity: 0.8; }
+  75%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-ping-slow { animation: ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* ─── Bento card ──────────────────────────────────────────────────────── */
+.bento-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bento-card:hover {
+  transform: translateY(-5px) scale(1.006);
+  box-shadow: 0 16px 40px -8px rgb(8 145 178 / 0.14),
+              0 4px 12px -2px rgb(0 0 0 / 0.06);
+}
+
+/* ─── Section divider gradient ──────────────────────────────────────────── */
+.section-divider-brand {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(8, 145, 178, 0.2) 20%,
+    rgba(8, 145, 178, 0.4) 50%,
+    rgba(8, 145, 178, 0.2) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Premium number display ────────────────────────────────────────────── */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ─── Pill buttons ──────────────────────────────────────────────────────── */
+.btn-pill {
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-pill:hover { transform: translateY(-1px); }
+.btn-pill:active { transform: translateY(0); }
+
+/* ─── Accordion ─────────────────────────────────────────────────────────── */
+.accordion-content {
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Section divider ───────────────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #ccfbf1 25%, #a5f3fc 50%, #ccfbf1 75%, transparent 100%);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #f1f5f9; }
+::-webkit-scrollbar-thumb  { background: #a5f3fc; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #67e8f9; }
+
+/* ─── Focus ring ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection { background: #a5f3fc; color: #164e63; }
+
+/* ─── Nuxt UI overrides ─────────────────────────────────────────────────── */
+.u-badge { font-weight: 600; letter-spacing: 0.01em; }
+
+/* ─── Premium micro-animations ──────────────────────────────────────────── */
+
+/* Featured card border glow pulse */
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 24px 48px -8px rgba(8,145,178,0.30); }
+  50%       { box-shadow: 0 28px 64px -8px rgba(8,145,178,0.55), 0 0 0 1px rgba(8,145,178,0.20); }
+}
+.animate-border-glow { animation: borderGlow 3s ease-in-out infinite; }
+
+/* Primary CTA soft glow */
+@keyframes ctaGlow {
+  0%, 100% { box-shadow: 0 0 20px -4px rgba(8,145,178,0.28); }
+  50%       { box-shadow: 0 0 40px -4px rgba(8,145,178,0.58); }
+}
+.animate-cta-glow { animation: ctaGlow 2.8s ease-in-out infinite; }
+
+/* Shimmer sweep on hover */
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%)  skewX(-20deg); }
+}
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after { animation: shimmerSweep 0.55s ease forwards; }
+
+/* Background orb subtle drift */
+@keyframes bgDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(2%, -2%) scale(1.06); }
+  75%       { transform: translate(-1.5%, 1.5%) scale(0.96); }
+}
+.animate-bg-drift { animation: bgDrift 22s ease-in-out infinite; }
+
+/* Nav link underline slide */
+.nav-underline { position: relative; }
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 50%;
+  width: 0; height: 2px;
+  background: #0891b2;
+  border-radius: 2px;
+  opacity: 0.5;
+  transition: width 0.22s cubic-bezier(0.22,1,0.36,1),
+              left  0.22s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-underline:hover::after { width: calc(100% - 28px); left: 14px; }
+
+/* Social / icon spring lift */
+.icon-spring {
+  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.icon-spring:hover { transform: scale(1.18) translateY(-2px); }

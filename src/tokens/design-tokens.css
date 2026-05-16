@@ -1,0 +1,631 @@
+/**
+ * Design Tokens — Nuxt UI Design System → Shadcn/ui
+ * Source: https://www.figma.com/design/kYvAd29rJ3zzrYLu4uwQtG/Design-system-by-Nuxt-UI
+ * All color values in HSL (without hsl() wrapper) for Shadcn compatibility.
+ * Usage: background-color: hsl(var(--primary));
+ */
+
+/* ─────────────────────────────────────────────
+   COLOR PALETTES — full Tailwind v3 scales
+   ───────────────────────────────────────────── */
+
+:root {
+  /* White / Black */
+  --color-white: 0 0% 100%;
+  --color-black: 0 0% 0%;
+
+  /* Slate — Nuxt UI neutral default */
+  --color-slate-50:  210 40% 98%;
+  --color-slate-100: 210 40% 96.1%;
+  --color-slate-200: 214.3 31.8% 91.4%;
+  --color-slate-300: 212.7 26.8% 83.9%;
+  --color-slate-400: 215.4 16.3% 65.9%;
+  --color-slate-500: 215.3 19.3% 46.1%;
+  --color-slate-600: 215.4 25% 36.7%;
+  --color-slate-700: 215.3 24.9% 26.7%;
+  --color-slate-800: 217.2 32.6% 17.5%;
+  --color-slate-900: 222.2 47.4% 11.2%;
+  --color-slate-950: 228.9 84% 4.9%;
+
+  /* Gray */
+  --color-gray-50:  210 20% 98%;
+  --color-gray-100: 220 14.3% 95.9%;
+  --color-gray-200: 220 13% 91%;
+  --color-gray-300: 216 12.2% 83.9%;
+  --color-gray-400: 217.9 10.6% 64.9%;
+  --color-gray-500: 220 8.9% 46.1%;
+  --color-gray-600: 215 13.8% 34.1%;
+  --color-gray-700: 216.9 19.1% 26.7%;
+  --color-gray-800: 215 27.9% 16.9%;
+  --color-gray-900: 220.9 39.3% 11%;
+  --color-gray-950: 224 71.4% 4.1%;
+
+  /* Zinc */
+  --color-zinc-50:  0 0% 98%;
+  --color-zinc-100: 240 4.8% 95.9%;
+  --color-zinc-200: 240 5.9% 90%;
+  --color-zinc-300: 240 4.9% 83.9%;
+  --color-zinc-400: 240 5% 64.9%;
+  --color-zinc-500: 240 3.7% 15.9%;
+  --color-zinc-600: 240 5.2% 33.9%;
+  --color-zinc-700: 240 5.3% 26.1%;
+  --color-zinc-800: 240 3.7% 15.9%;
+  --color-zinc-900: 240 5.9% 10%;
+  --color-zinc-950: 240 10% 3.9%;
+
+  /* Red — Nuxt UI error default */
+  --color-red-50:  0 85.7% 97.3%;
+  --color-red-100: 0 93.3% 94.1%;
+  --color-red-200: 0 96.3% 89.4%;
+  --color-red-300: 0 93.5% 81.8%;
+  --color-red-400: 0 90.6% 70.8%;
+  --color-red-500: 0 84.2% 60.2%;
+  --color-red-600: 0 72.2% 50.6%;
+  --color-red-700: 0 73.7% 41.8%;
+  --color-red-800: 0 70% 35.3%;
+  --color-red-900: 0 62.8% 30.6%;
+  --color-red-950: 0 74.7% 15.5%;
+
+  /* Orange */
+  --color-orange-50:  33.3 100% 96.5%;
+  --color-orange-100: 34.3 100% 91.8%;
+  --color-orange-200: 32.1 97.7% 83.1%;
+  --color-orange-300: 30.7 97.2% 72.4%;
+  --color-orange-400: 27 95.8% 60.8%;
+  --color-orange-500: 24.6 95% 53.1%;
+  --color-orange-600: 20.5 90.2% 48.2%;
+  --color-orange-700: 17.5 88.3% 40.4%;
+  --color-orange-800: 15 79.1% 33.7%;
+  --color-orange-900: 15.3 74.6% 27.8%;
+  --color-orange-950: 13 81.1% 14.5%;
+
+  /* Amber */
+  --color-amber-50:  48 100% 96.1%;
+  --color-amber-100: 48 96.5% 88.8%;
+  --color-amber-200: 48.1 96.6% 76.7%;
+  --color-amber-300: 45.9 96.7% 64.5%;
+  --color-amber-400: 43.3 96.4% 56.3%;
+  --color-amber-500: 37.7 92.1% 50.2%;
+  --color-amber-600: 32.1 94.6% 43.7%;
+  --color-amber-700: 26 90.5% 37.1%;
+  --color-amber-800: 22.7 82.5% 31.4%;
+  --color-amber-900: 21.7 77.8% 26.5%;
+  --color-amber-950: 15.3 86.7% 15.1%;
+
+  /* Yellow — Nuxt UI warning default */
+  --color-yellow-50:  54.5 91.7% 95.3%;
+  --color-yellow-100: 54.9 96.7% 88.2%;
+  --color-yellow-200: 52.8 98.3% 76.9%;
+  --color-yellow-300: 48 96.5% 63.7%;
+  --color-yellow-400: 43.3 96.4% 56.3%;
+  --color-yellow-500: 45.4 93.4% 47.5%;
+  --color-yellow-600: 40.6 96.1% 40.4%;
+  --color-yellow-700: 35.5 91.7% 32.9%;
+  --color-yellow-800: 31.8 81% 28.8%;
+  --color-yellow-900: 28.4 72.5% 25.7%;
+  --color-yellow-950: 22.8 89.2% 14.5%;
+
+  /* Lime */
+  --color-lime-50:  78.3 92% 95.1%;
+  --color-lime-100: 79.6 89.1% 89.2%;
+  --color-lime-200: 80.9 88.5% 79.6%;
+  --color-lime-300: 82 84.5% 67.1%;
+  --color-lime-400: 82.7 78% 55.5%;
+  --color-lime-500: 83.7 80.5% 44.3%;
+  --color-lime-600: 84.8 85.2% 34.5%;
+  --color-lime-700: 85.9 78.4% 27.3%;
+  --color-lime-800: 86.3 69% 22.7%;
+  --color-lime-900: 87.6 61.2% 20.2%;
+  --color-lime-950: 86.7 90% 10%;
+
+  /* Green — Nuxt UI primary & success default */
+  --color-green-50:  138.5 76.5% 97%;
+  --color-green-100: 140.6 84.2% 92.5%;
+  --color-green-200: 141.7 78.9% 84.9%;
+  --color-green-300: 142.4 77.4% 73.1%;
+  --color-green-400: 141.9 69.2% 58%;
+  --color-green-500: 142.1 70.6% 45.3%;
+  --color-green-600: 142.4 76.2% 36.3%;
+  --color-green-700: 142.8 64.2% 28.6%;
+  --color-green-800: 143.8 61.2% 23.5%;
+  --color-green-900: 144.3 60.7% 20.4%;
+  --color-green-950: 145.1 91.3% 10.8%;
+
+  /* Emerald */
+  --color-emerald-50:  151.8 81% 95.9%;
+  --color-emerald-100: 149.3 80.4% 90%;
+  --color-emerald-200: 152.4 76% 80.4%;
+  --color-emerald-300: 156.2 71.6% 66.9%;
+  --color-emerald-400: 158.1 64.4% 51.6%;
+  --color-emerald-500: 160.1 84.1% 39.4%;
+  --color-emerald-600: 161.4 93.5% 30.4%;
+  --color-emerald-700: 162.9 93.5% 24.3%;
+  --color-emerald-800: 163.1 88.1% 18.8%;
+  --color-emerald-900: 164.2 85.7% 16.5%;
+  --color-emerald-950: 166.2 91.7% 8.4%;
+
+  /* Teal */
+  --color-teal-50:  166.2 76.5% 96.7%;
+  --color-teal-100: 167.2 85.5% 89.2%;
+  --color-teal-200: 168.4 83.8% 78.2%;
+  --color-teal-300: 170.6 76.9% 64.3%;
+  --color-teal-400: 172.5 66% 50.4%;
+  --color-teal-500: 173.4 80.4% 40%;
+  --color-teal-600: 174.7 83.9% 31.6%;
+  --color-teal-700: 175.3 77.4% 26.1%;
+  --color-teal-800: 176.1 69.4% 21.8%;
+  --color-teal-900: 175.9 60.8% 19%;
+  --color-teal-950: 176.5 89.2% 10%;
+
+  /* Cyan */
+  --color-cyan-50:  183.2 100% 96.3%;
+  --color-cyan-100: 185.1 95.9% 90.4%;
+  --color-cyan-200: 186.2 93.5% 81.8%;
+  --color-cyan-300: 187 92.4% 69%;
+  --color-cyan-400: 187.9 85.7% 53.3%;
+  --color-cyan-500: 188.7 94.5% 42.7%;
+  --color-cyan-600: 192.9 82.3% 31%;
+  --color-cyan-700: 194.5 74.7% 27.8%;
+  --color-cyan-800: 196.4 63.6% 23.7%;
+  --color-cyan-900: 196.8 53.7% 21%;
+  --color-cyan-950: 197 78.6% 13.1%;
+
+  /* Sky */
+  --color-sky-50:  204 100% 97.1%;
+  --color-sky-100: 204 93.8% 93.7%;
+  --color-sky-200: 200.6 94.4% 86.1%;
+  --color-sky-300: 199.4 95.5% 73.9%;
+  --color-sky-400: 198.4 93.2% 59.6%;
+  --color-sky-500: 198.6 88.7% 48.4%;
+  --color-sky-600: 200.4 98% 39.4%;
+  --color-sky-700: 201.3 96.3% 32.2%;
+  --color-sky-800: 201 90% 27.5%;
+  --color-sky-900: 202 80.3% 23.9%;
+  --color-sky-950: 204 80.3% 15.9%;
+
+  /* Blue — Nuxt UI secondary & info default */
+  --color-blue-50:  213.8 100% 96.9%;
+  --color-blue-100: 214.3 94.6% 92.7%;
+  --color-blue-200: 213.3 96.9% 87.3%;
+  --color-blue-300: 211.7 96.4% 78.4%;
+  --color-blue-400: 213.1 93.9% 67.8%;
+  --color-blue-500: 217.2 91.2% 59.8%;
+  --color-blue-600: 221.2 83.2% 53.3%;
+  --color-blue-700: 224.3 76.3% 48%;
+  --color-blue-800: 226.1 70.7% 40.2%;
+  --color-blue-900: 224.4 64.3% 32.9%;
+  --color-blue-950: 226.2 55.3% 20.8%;
+
+  /* Indigo */
+  --color-indigo-50:  225.9 100% 96.7%;
+  --color-indigo-100: 226.5 100% 93.9%;
+  --color-indigo-200: 228 96.5% 88.8%;
+  --color-indigo-300: 229.7 93.5% 81.8%;
+  --color-indigo-400: 234.5 89.5% 73.9%;
+  --color-indigo-500: 238.7 83.5% 66.7%;
+  --color-indigo-600: 243.4 75.4% 58.6%;
+  --color-indigo-700: 244.5 57.9% 50.4%;
+  --color-indigo-800: 243.7 54.5% 41.4%;
+  --color-indigo-900: 242.2 47.4% 34.3%;
+  --color-indigo-950: 243.5 43.6% 22.9%;
+
+  /* Violet */
+  --color-violet-50:  250 100% 97.6%;
+  --color-violet-100: 251.4 91.3% 95.5%;
+  --color-violet-200: 250.5 95.2% 91.8%;
+  --color-violet-300: 252.5 94.7% 85.1%;
+  --color-violet-400: 255.1 91.7% 76.3%;
+  --color-violet-500: 258.3 89.5% 66.3%;
+  --color-violet-600: 262.1 83.3% 57.8%;
+  --color-violet-700: 263.4 70% 50.4%;
+  --color-violet-800: 263.4 69.3% 42.2%;
+  --color-violet-900: 263.5 67.4% 34.9%;
+  --color-violet-950: 261 72.6% 22.9%;
+
+  /* Purple */
+  --color-purple-50:  270 100% 98%;
+  --color-purple-100: 268.7 100% 95.5%;
+  --color-purple-200: 268.6 100% 91.8%;
+  --color-purple-300: 269.2 97.4% 85.1%;
+  --color-purple-400: 270 95.2% 75.3%;
+  --color-purple-500: 270.7 91% 65.1%;
+  --color-purple-600: 271.5 81.3% 55.9%;
+  --color-purple-700: 272.1 71.7% 47.1%;
+  --color-purple-800: 272.9 67.2% 39.4%;
+  --color-purple-900: 273.6 65.6% 32%;
+  --color-purple-950: 274.1 87.2% 20%;
+
+  /* Fuchsia */
+  --color-fuchsia-50:  289.1 100% 97.8%;
+  --color-fuchsia-100: 287 100% 95.5%;
+  --color-fuchsia-200: 288.3 95.8% 90.6%;
+  --color-fuchsia-300: 291.1 93.1% 82.9%;
+  --color-fuchsia-400: 292 91.4% 72.5%;
+  --color-fuchsia-500: 292.2 84.1% 60.6%;
+  --color-fuchsia-600: 293.4 69.5% 48.8%;
+  --color-fuchsia-700: 294.7 72.4% 39.8%;
+  --color-fuchsia-800: 295.4 70.2% 32.9%;
+  --color-fuchsia-900: 296.7 63.8% 28%;
+  --color-fuchsia-950: 297.1 90.4% 16.1%;
+
+  /* Pink */
+  --color-pink-50:  327.3 73.3% 97.1%;
+  --color-pink-100: 325.7 77.8% 94.7%;
+  --color-pink-200: 325.9 84.6% 89.8%;
+  --color-pink-300: 327.4 87.1% 81.8%;
+  --color-pink-400: 328.6 85.5% 70.2%;
+  --color-pink-500: 330.4 81.2% 60.4%;
+  --color-pink-600: 333.3 71.4% 50.6%;
+  --color-pink-700: 335.1 77.6% 42%;
+  --color-pink-800: 335.8 74.4% 34.9%;
+  --color-pink-900: 335.9 69% 30.4%;
+  --color-pink-950: 336.2 84% 17.1%;
+
+  /* Rose */
+  --color-rose-50:  355.7 100% 97.3%;
+  --color-rose-100: 355.6 100% 94.7%;
+  --color-rose-200: 352.7 96.1% 90%;
+  --color-rose-300: 352.6 95.7% 81.8%;
+  --color-rose-400: 351.3 94.5% 71.4%;
+  --color-rose-500: 349.7 89.2% 60.2%;
+  --color-rose-600: 346.8 77.2% 49.8%;
+  --color-rose-700: 345.3 82.7% 40.8%;
+  --color-rose-800: 343.4 79.7% 34.7%;
+  --color-rose-900: 341.5 75.5% 30.4%;
+  --color-rose-950: 341.3 92.1% 16.5%;
+}
+
+
+/* ─────────────────────────────────────────────
+   SEMANTIC TOKENS — Light Mode
+   Shadcn/ui compatible variable names
+   ───────────────────────────────────────────── */
+
+:root,
+:root[data-theme="light"],
+:root.light {
+  /* Backgrounds */
+  --background: var(--color-white);
+  --foreground: var(--color-slate-950);
+
+  /* Card */
+  --card: var(--color-white);
+  --card-foreground: var(--color-slate-950);
+
+  /* Popover */
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-slate-950);
+
+  /* Primary — green (Nuxt UI default) */
+  --primary: var(--color-green-500);
+  --primary-foreground: var(--color-green-50);
+  --primary-hover: var(--color-green-600);
+  --primary-active: var(--color-green-700);
+  --primary-disabled: var(--color-green-300);
+  --primary-subtle: var(--color-green-50);
+  --primary-muted: var(--color-green-100);
+
+  /* Secondary — blue (Nuxt UI default) */
+  --secondary: var(--color-blue-100);
+  --secondary-foreground: var(--color-blue-900);
+  --secondary-hover: var(--color-blue-200);
+  --secondary-active: var(--color-blue-300);
+
+  /* Accent */
+  --accent: var(--color-slate-100);
+  --accent-foreground: var(--color-slate-900);
+
+  /* Muted */
+  --muted: var(--color-slate-100);
+  --muted-foreground: var(--color-slate-500);
+
+  /* Destructive / Error — red */
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-white);
+  --destructive-hover: var(--color-red-600);
+  --destructive-active: var(--color-red-700);
+
+  /* Success — green */
+  --success: var(--color-green-500);
+  --success-foreground: var(--color-white);
+  --success-muted: var(--color-green-50);
+  --success-muted-foreground: var(--color-green-700);
+
+  /* Warning — yellow */
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-white);
+  --warning-muted: var(--color-yellow-50);
+  --warning-muted-foreground: var(--color-yellow-700);
+
+  /* Info — blue */
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-white);
+  --info-muted: var(--color-blue-50);
+  --info-muted-foreground: var(--color-blue-700);
+
+  /* Borders & Inputs */
+  --border: var(--color-slate-200);
+  --input: var(--color-slate-200);
+  --ring: var(--color-green-500);
+
+  /* Nuxt UI semantic text tokens */
+  --ui-text-dimmed:      var(--color-slate-400);
+  --ui-text-muted:       var(--color-slate-500);
+  --ui-text-toned:       var(--color-slate-600);
+  --ui-text:             var(--color-slate-700);
+  --ui-text-highlighted: var(--color-slate-900);
+  --ui-text-inverted:    var(--color-white);
+
+  /* Nuxt UI semantic bg tokens */
+  --ui-bg:              var(--color-white);
+  --ui-bg-muted:        var(--color-slate-50);
+  --ui-bg-elevated:     var(--color-slate-100);
+  --ui-bg-accented:     var(--color-slate-200);
+  --ui-bg-inverted:     var(--color-slate-900);
+
+  /* Nuxt UI semantic border tokens */
+  --ui-border:          var(--color-slate-200);
+  --ui-border-muted:    var(--color-slate-200);
+  --ui-border-accented: var(--color-slate-300);
+  --ui-border-inverted: var(--color-slate-900);
+
+  /* Radius */
+  --radius: 0.25rem;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Font sizes */
+  --text-2xs:  0.5rem;
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.375rem;
+  --text-3xl:  1.5rem;
+
+  /* Line heights */
+  --line-height-none:    1;
+  --line-height-tight:   1.25;
+  --line-height-snug:    1.375;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose:   2;
+
+  /* Font weights */
+  --font-normal:    400;
+  --font-medium:    500;
+  --font-semibold:  600;
+  --font-bold:      700;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight:   -0.025em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.025em;
+  --tracking-wider:   0.05em;
+  --tracking-widest:  0.1em;
+
+  /* Spacing scale (4px base unit) */
+  --space-px:  1px;
+  --space-0:   0px;
+  --space-0-5: 0.125rem;
+  --space-1:   0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2:   0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3:   0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-7:   1.75rem;
+  --space-8:   2rem;
+  --space-9:   2.25rem;
+  --space-10:  2.5rem;
+  --space-11:  2.75rem;
+  --space-12:  3rem;
+  --space-14:  3.5rem;
+  --space-16:  4rem;
+  --space-20:  5rem;
+  --space-24:  6rem;
+  --space-32:  8rem;
+  --space-40:  10rem;
+  --space-48:  12rem;
+  --space-56:  14rem;
+  --space-64:  16rem;
+
+  /* Icon / avatar sizes */
+  --size-3:  0.75rem;
+  --size-4:  1rem;
+  --size-5:  1.25rem;
+  --size-6:  1.5rem;
+  --size-7:  1.75rem;
+  --size-8:  2rem;
+  --size-9:  2.25rem;
+  --size-10: 2.5rem;
+  --size-11: 2.75rem;
+  --size-12: 3rem;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow:    0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Animation */
+  --duration-75:  75ms;
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-700: 700ms;
+  --duration-1000: 1000ms;
+
+  --easing-linear:  linear;
+  --easing-in:      cubic-bezier(0.4, 0, 1, 1);
+  --easing-out:     cubic-bezier(0, 0, 0.2, 1);
+  --easing-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --ui-container: 80rem;
+  --ui-header-height: 4rem;
+}
+
+
+/* ─────────────────────────────────────────────
+   SEMANTIC TOKENS — Dark Mode
+   ───────────────────────────────────────────── */
+
+:root[data-theme="dark"],
+:root.dark {
+  /* Backgrounds */
+  --background: var(--color-slate-950);
+  --foreground: var(--color-slate-50);
+
+  /* Card */
+  --card: var(--color-slate-900);
+  --card-foreground: var(--color-slate-50);
+
+  /* Popover */
+  --popover: var(--color-slate-900);
+  --popover-foreground: var(--color-slate-50);
+
+  /* Primary — green-400 in dark */
+  --primary: var(--color-green-400);
+  --primary-foreground: var(--color-green-950);
+  --primary-hover: var(--color-green-300);
+  --primary-active: var(--color-green-200);
+  --primary-disabled: var(--color-green-700);
+  --primary-subtle: var(--color-green-950);
+  --primary-muted: var(--color-green-900);
+
+  /* Secondary */
+  --secondary: var(--color-slate-800);
+  --secondary-foreground: var(--color-slate-100);
+  --secondary-hover: var(--color-slate-700);
+  --secondary-active: var(--color-slate-600);
+
+  /* Accent */
+  --accent: var(--color-slate-800);
+  --accent-foreground: var(--color-slate-100);
+
+  /* Muted */
+  --muted: var(--color-slate-800);
+  --muted-foreground: var(--color-slate-400);
+
+  /* Destructive */
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-slate-950);
+  --destructive-hover: var(--color-red-300);
+  --destructive-active: var(--color-red-200);
+
+  /* Success */
+  --success: var(--color-green-400);
+  --success-foreground: var(--color-slate-950);
+  --success-muted: var(--color-green-950);
+  --success-muted-foreground: var(--color-green-400);
+
+  /* Warning */
+  --warning: var(--color-yellow-400);
+  --warning-foreground: var(--color-slate-950);
+  --warning-muted: var(--color-yellow-950);
+  --warning-muted-foreground: var(--color-yellow-400);
+
+  /* Info */
+  --info: var(--color-blue-400);
+  --info-foreground: var(--color-slate-950);
+  --info-muted: var(--color-blue-950);
+  --info-muted-foreground: var(--color-blue-400);
+
+  /* Borders & Inputs */
+  --border: var(--color-slate-800);
+  --input: var(--color-slate-800);
+  --ring: var(--color-green-400);
+
+  /* Nuxt UI dark semantic tokens */
+  --ui-text-dimmed:      var(--color-slate-500);
+  --ui-text-muted:       var(--color-slate-400);
+  --ui-text-toned:       var(--color-slate-300);
+  --ui-text:             var(--color-slate-200);
+  --ui-text-highlighted: var(--color-white);
+  --ui-text-inverted:    var(--color-slate-900);
+
+  --ui-bg:              var(--color-slate-900);
+  --ui-bg-muted:        var(--color-slate-800);
+  --ui-bg-elevated:     var(--color-slate-800);
+  --ui-bg-accented:     var(--color-slate-700);
+  --ui-bg-inverted:     var(--color-white);
+
+  --ui-border:          var(--color-slate-800);
+  --ui-border-muted:    var(--color-slate-700);
+  --ui-border-accented: var(--color-slate-700);
+  --ui-border-inverted: var(--color-white);
+}
+
+
+/* ─────────────────────────────────────────────
+   ANIMATION KEYFRAMES
+   ───────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes slide-in-from-top {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slide-in-from-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slide-in-from-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to   { height: var(--reka-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--reka-accordion-content-height); }
+  to   { height: 0; }
+}

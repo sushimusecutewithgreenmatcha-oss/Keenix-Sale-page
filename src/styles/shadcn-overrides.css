@@ -1,0 +1,400 @@
+/**
+ * shadcn-overrides.css — Component-level CSS variable overrides
+ * Only overrides CSS custom properties that Shadcn/ui exposes.
+ * Never overrides class names or HTML structure.
+ * Uses :where() for zero-specificity-increase overrides.
+ *
+ * Affected components: Button, Badge, Input, Card, Alert, Toast, Modal,
+ *                      Avatar, Tabs, Separator
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   BUTTON
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="button"], .btn, button[class*="btn"]) {
+  --button-radius:           var(--radius-md);
+  --button-transition:       color, background-color, border-color, box-shadow;
+  --button-transition-duration: var(--duration-150);
+  --button-transition-easing:   var(--easing-in-out);
+  border-radius: var(--button-radius);
+  transition-property: var(--button-transition);
+  transition-duration: var(--button-transition-duration);
+  transition-timing-function: var(--button-transition-easing);
+}
+
+/* Solid — primary */
+:where([data-slot="button"][data-variant="solid"],
+       [data-slot="button"]:not([data-variant])) {
+  --button-bg:         hsl(var(--primary));
+  --button-text:       hsl(var(--primary-foreground));
+  --button-border:     hsl(var(--primary));
+  --button-hover-bg:   hsl(var(--primary) / 0.85);
+  --button-active-bg:  hsl(var(--primary) / 0.75);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+:where([data-slot="button"][data-variant="solid"]:hover) {
+  background-color: var(--button-hover-bg);
+}
+
+:where([data-slot="button"][data-variant="solid"]:active) {
+  background-color: var(--button-active-bg);
+}
+
+/* Outline */
+:where([data-slot="button"][data-variant="outline"]) {
+  --button-bg:          transparent;
+  --button-text:        hsl(var(--primary));
+  --button-ring:        hsl(var(--primary) / 0.5);
+  --button-hover-bg:    hsl(var(--primary) / 0.1);
+  box-shadow: inset 0 0 0 1px var(--button-ring);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+:where([data-slot="button"][data-variant="outline"]:hover) {
+  background-color: var(--button-hover-bg);
+}
+
+/* Soft */
+:where([data-slot="button"][data-variant="soft"]) {
+  --button-bg:         hsl(var(--primary) / 0.1);
+  --button-text:       hsl(var(--primary));
+  --button-hover-bg:   hsl(var(--primary) / 0.15);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+:where([data-slot="button"][data-variant="soft"]:hover) {
+  background-color: var(--button-hover-bg);
+}
+
+/* Ghost */
+:where([data-slot="button"][data-variant="ghost"]) {
+  --button-bg:         transparent;
+  --button-text:       hsl(var(--primary));
+  --button-hover-bg:   hsl(var(--primary) / 0.1);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+:where([data-slot="button"][data-variant="ghost"]:hover) {
+  background-color: var(--button-hover-bg);
+}
+
+/* Destructive override */
+:where([data-slot="button"][data-color="destructive"][data-variant="solid"]) {
+  --button-bg:        hsl(var(--destructive));
+  --button-text:      hsl(var(--destructive-foreground));
+  --button-hover-bg:  hsl(var(--destructive) / 0.85);
+  --button-active-bg: hsl(var(--destructive) / 0.75);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+/* Disabled */
+:where([data-slot="button"]:disabled,
+       [data-slot="button"][aria-disabled="true"]) {
+  --button-opacity: 0.5;
+  --button-cursor:  not-allowed;
+  opacity: var(--button-opacity);
+  cursor:  var(--button-cursor);
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   BADGE
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="badge"]) {
+  --badge-radius: var(--radius-md);
+  border-radius: var(--badge-radius);
+}
+
+:where([data-slot="badge"][data-variant="solid"]) {
+  --badge-bg:   hsl(var(--primary));
+  --badge-text: hsl(var(--primary-foreground));
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+:where([data-slot="badge"][data-variant="soft"]) {
+  --badge-bg:   hsl(var(--primary) / 0.1);
+  --badge-text: hsl(var(--primary));
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+:where([data-slot="badge"][data-variant="outline"]) {
+  --badge-text: hsl(var(--primary));
+  --badge-ring: hsl(var(--primary) / 0.5);
+  color: var(--badge-text);
+  box-shadow: inset 0 0 0 1px var(--badge-ring);
+  background-color: transparent;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   INPUT
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="input"]) {
+  --input-radius:       var(--radius-md);
+  --input-bg:           hsl(var(--background));
+  --input-text:         hsl(var(--foreground));
+  --input-placeholder:  hsl(var(--muted-foreground));
+  --input-ring:         hsl(var(--border));
+  --input-focus-ring:   hsl(var(--ring));
+  border-radius: var(--input-radius);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+}
+
+:where([data-slot="input"]::placeholder) {
+  color: var(--input-placeholder);
+}
+
+:where([data-slot="input"]:focus-visible) {
+  --input-ring: var(--input-focus-ring);
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: -1px;
+}
+
+:where([data-slot="input"]:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   CARD
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="card"]) {
+  --card-radius:  var(--radius-lg);
+  --card-shadow:  none;
+  --card-ring:    hsl(var(--border));
+  border-radius: var(--card-radius);
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: inset 0 0 0 1px var(--card-ring);
+}
+
+:where([data-slot="card-header"]),
+:where([data-slot="card-footer"]) {
+  padding: var(--space-4) var(--space-4);
+}
+
+:where([data-slot="card-body"]) {
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  :where([data-slot="card-header"]),
+  :where([data-slot="card-footer"]) {
+    padding-inline: var(--space-6);
+  }
+
+  :where([data-slot="card-body"]) {
+    padding: var(--space-6);
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ALERT
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="alert"]) {
+  --alert-radius: var(--radius-lg);
+  border-radius: var(--alert-radius);
+  padding: var(--space-4);
+  display: flex;
+  gap: var(--space-2-5);
+}
+
+:where([data-slot="alert"][data-variant="solid"]) {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+:where([data-slot="alert"][data-variant="soft"]) {
+  background-color: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+}
+
+:where([data-slot="alert"][data-variant="outline"]) {
+  color: hsl(var(--primary));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.5);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TOAST
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="toast"]) {
+  --toast-radius: var(--radius-lg);
+  --toast-shadow: var(--shadow-lg);
+  border-radius: var(--toast-radius);
+  box-shadow: var(--toast-shadow);
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  padding: var(--space-4);
+  display: flex;
+  gap: var(--space-2-5);
+}
+
+:where([data-slot="toast-title"]) {
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+}
+
+:where([data-slot="toast-description"]) {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   MODAL / DIALOG
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="dialog-overlay"]) {
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+:where([data-slot="dialog-content"]) {
+  --modal-radius: var(--radius-lg);
+  --modal-shadow: var(--shadow-lg);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--modal-shadow);
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+:where([data-slot="dialog-header"]) {
+  padding: var(--space-4) var(--space-6);
+  min-height: var(--size-16, 4rem);
+  display: flex;
+  align-items: center;
+}
+
+:where([data-slot="dialog-title"]) {
+  font-weight: var(--font-semibold);
+  font-size: var(--text-sm);
+  color: hsl(var(--foreground));
+}
+
+:where([data-slot="dialog-description"]) {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+}
+
+:where([data-slot="dialog-body"]) {
+  padding: var(--space-4) var(--space-6);
+}
+
+:where([data-slot="dialog-footer"]) {
+  padding: 0 var(--space-6) var(--space-4);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   AVATAR
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="avatar"]) {
+  --avatar-radius: var(--radius-full);
+  --avatar-bg:     hsl(var(--muted));
+  --avatar-text:   hsl(var(--muted-foreground));
+  border-radius: var(--avatar-radius);
+  background-color: var(--avatar-bg);
+  color: var(--avatar-text);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TABS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Pill variant */
+:where([data-slot="tabs"][data-variant="pill"] [data-slot="tabs-list"]) {
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-lg);
+  padding: var(--space-1);
+  gap: var(--space-1);
+  display: flex;
+}
+
+:where([data-slot="tabs"][data-variant="pill"] [data-slot="tabs-trigger"]) {
+  border-radius: var(--radius-md);
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition-property: color, background-color;
+  transition-duration: var(--duration-150);
+  transition-timing-function: var(--easing-in-out);
+  color: hsl(var(--muted-foreground));
+}
+
+:where([data-slot="tabs"][data-variant="pill"] [data-slot="tabs-trigger"][data-state="active"]) {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  box-shadow: var(--shadow-xs);
+}
+
+/* Link variant */
+:where([data-slot="tabs"][data-variant="link"] [data-slot="tabs-list"]) {
+  border-bottom: 1px solid hsl(var(--border));
+  gap: var(--space-4);
+  display: flex;
+}
+
+:where([data-slot="tabs"][data-variant="link"] [data-slot="tabs-trigger"]) {
+  padding-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition-property: color;
+  transition-duration: var(--duration-150);
+  color: hsl(var(--muted-foreground));
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+:where([data-slot="tabs"][data-variant="link"] [data-slot="tabs-trigger"][data-state="active"]) {
+  color: hsl(var(--primary));
+  border-bottom-color: hsl(var(--primary));
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SEPARATOR / DIVIDER
+   ───────────────────────────────────────────────────────────────────────── */
+
+:where([data-slot="separator"]) {
+  background-color: hsl(var(--border));
+}
+
+:where([data-slot="separator"][data-orientation="horizontal"]) {
+  height: 1px;
+  width: 100%;
+}
+
+:where([data-slot="separator"][data-orientation="vertical"]) {
+  width: 1px;
+  height: 100%;
+}
